@@ -1,0 +1,39 @@
+groups:
+  - name: gridpulse-alerts
+    rules:
+
+      - alert: AbnormalVoltage
+        expr: gridpulse_voltage_volts < 210 or gridpulse_voltage_volts > 240
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Abnormal voltage detected"
+          description: "Simulated voltage is outside the expected 210-240 V range."
+
+      - alert: AbnormalCurrent
+        expr: gridpulse_current_amperes < 5 or gridpulse_current_amperes > 20
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Abnormal current detected"
+          description: "Simulated current is outside the expected 5-20 A range."
+
+      - alert: HighTemperature
+        expr: gridpulse_temperature_celsius > 60
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: "High equipment temperature"
+          description: "Simulated equipment temperature has exceeded 60 degrees Celsius."
+
+      - alert: GridPulseApplicationDown
+        expr: up{job="gridpulse"} == 0
+        for: 10s
+        labels:
+          severity: critical
+        annotations:
+          summary: "GridPulse application is down"
+          description: "Prometheus cannot scrape the GridPulse application."

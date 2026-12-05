@@ -1,0 +1,28 @@
+services:
+  gridpulse-app:
+    build: .
+    container_name: gridpulse-app
+    ports:
+      - "8000:8000"
+      - "8001:8001"
+    restart: "no"
+
+  gridpulse-prometheus:
+    image: prom/prometheus:latest
+    container_name: gridpulse-prometheus
+    ports:
+      - "9091:9090"
+    volumes:
+      - ./prometheus:/etc/prometheus
+    depends_on:
+      - gridpulse-app
+    restart: unless-stopped
+
+  gridpulse-grafana:
+    image: grafana/grafana:latest
+    container_name: gridpulse-grafana
+    ports:
+      - "3001:3000"
+    depends_on:
+      - gridpulse-prometheus
+    restart: unless-stopped
