@@ -1,6 +1,7 @@
 #!/bin/bash
 APP="gridpulse-app"
-LOG="$HOME/GridPulse/watchdog/recovery.log"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+LOG="$SCRIPT_DIR/recovery.log"
 FAILURES=0
 ATTEMPTS=0
 MAX_ATTEMPTS=3
