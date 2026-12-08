@@ -104,12 +104,6 @@ Recovery activity was recorded in `watchdog/recovery.log`.
 
 ## 8. Running the Project
 
-Build and start the services:
-
-```bash
-docker compose up -d --build
-## 8. Running the Project
-
 Build and start all services:
 
 ```bash
